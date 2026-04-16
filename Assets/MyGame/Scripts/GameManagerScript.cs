@@ -1,11 +1,9 @@
 using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.EventSystems;
-using UnityEngine.ParticleSystemJobs;
 using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManagerScript : MonoBehaviour
 {
@@ -37,6 +35,9 @@ public class GameManagerScript : MonoBehaviour
     [SerializeField] TMP_Text procentageText;
     public GameObject finishedGameCanvas;
     bool alreadyPulled = false;
+
+    [SerializeField] int timeInSecWait = 2;
+    [SerializeField] GameObject startCanvas;
 
 
 
@@ -74,7 +75,7 @@ public class GameManagerScript : MonoBehaviour
     };
 
 
-    void Start()
+    private void Start()
     {
         if (Display.displays.Length > 1)
         {
@@ -103,15 +104,14 @@ public class GameManagerScript : MonoBehaviour
     public void ActivateRandomName()
     {
         randomNameCanvas.SetActive(true);
-        GameObject callerx = EventSystem.current.currentSelectedGameObject;
-        if (callerx != null)
-        {
-            callerx.SetActive(false);
-        }
+        startCanvas.SetActive(false);
+        //GameObject callerx = EventSystem.current.currentSelectedGameObject;
+        //if (callerx != null)
+        //{
+        //    callerx.SetActive(false);
+        //}
 
     }
-
-
 
     public void ChooseRandomName()
     {
@@ -119,10 +119,10 @@ public class GameManagerScript : MonoBehaviour
         randomNameText.text = randomName;
         StartCoroutine(WaitTime());
     }
+
     public void ActivateCoulorCanvas()
     {
         colourCanvas.SetActive(true);
-
     }
 
     public void SelectColorGoal(int a)
@@ -149,7 +149,8 @@ public class GameManagerScript : MonoBehaviour
         _goalColour = _colorsArray[a];
 
     }
-    void Update()
+
+    private void Update()
     {
         if (ghostAnimator != null)
         {
@@ -182,7 +183,7 @@ public class GameManagerScript : MonoBehaviour
 
     public IEnumerator WaitTime()
     {
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(timeInSecWait);
         randomNameCanvas.SetActive(false);
         ActivateCoulorCanvas();
     }
