@@ -21,7 +21,7 @@ public class GameManagerScript : MonoBehaviour
     [Header("RandomName")]
     public GameObject randomNameCanvas;
     public string randomName;
-    public TMP_Text randomNameText;
+    public TMP_Text randomNameText, randomNameTextOverview;
 
     public Animator ghostAnimator;
     public WindmillManager wma;
@@ -117,7 +117,12 @@ public class GameManagerScript : MonoBehaviour
     {
         randomName = adjektive[Random.Range(0, adjektive.Length)] + " " + tiere[Random.Range(0, tiere.Length)];
         randomNameText.text = randomName;
-        StartCoroutine(WaitTime());
+        randomNameTextOverview.text = randomName;
+
+        if (randomName != string.Empty)
+        {
+            StartCoroutine(WaitTime());
+        }
     }
 
     public void ActivateCoulorCanvas()
@@ -183,6 +188,7 @@ public class GameManagerScript : MonoBehaviour
 
     public IEnumerator WaitTime()
     {
+        randomNameCanvas.GetComponentInChildren<Button>().gameObject.SetActive(false);
         yield return new WaitForSeconds(timeInSecWait);
         randomNameCanvas.SetActive(false);
         ActivateCoulorCanvas();

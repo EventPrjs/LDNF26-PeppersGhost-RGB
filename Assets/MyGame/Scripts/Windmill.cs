@@ -1,7 +1,7 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
+﻿using TMPro;
+using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class Windmill : MonoBehaviour
 {
@@ -21,6 +21,7 @@ public class Windmill : MonoBehaviour
     private Vector3 originalScale;
     [SerializeField] private float pulseSpeed = 2f;
     [SerializeField] private float pulseMagnitude = 0.05f;
+    [SerializeField] private Material pipeEmissionColor;
 
     private void Start()
     {
@@ -143,7 +144,25 @@ public class Windmill : MonoBehaviour
     {
         if (isWindmillSelected && speedSlider != null)
         {
+            Color32 current = pipeEmissionColor.GetColor("_Color");
             speedSlider.value = Mathf.Round(rotor.currentSpeed);
+
+            switch (color)
+            {
+                case WindmillColors.RED:
+                   
+                    current.r = (byte)speedSlider.value; 
+                    break;
+                case WindmillColors.GREEN:
+                    current.g = (byte)speedSlider.value;
+                    break;
+                case WindmillColors.BLUE:
+                    current.b = (byte)speedSlider.value;
+                    break;
+            }
+
+            pipeEmissionColor.SetColor("_Color", current);
+
         }
     }
 
