@@ -1,10 +1,10 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 public class WindmillManager : MonoBehaviour
 {
     [SerializeField] Windmill[] windmills;
+    [SerializeField] GameObject colorTower;
     [SerializeField] GameObject _wallGoal;
 
 
@@ -45,7 +45,7 @@ public class WindmillManager : MonoBehaviour
         UpdateColors();
     }
 
-    void UpdateColors()
+    private void UpdateColors()
     {
         foreach (GameObject obj in objectsToColor)
         {
@@ -75,6 +75,7 @@ public class WindmillManager : MonoBehaviour
     {
         CombineLightSpeed();
         particlesTop.startColor = windmillColor;
+       
 
     }
 
@@ -87,6 +88,7 @@ public class WindmillManager : MonoBehaviour
         if (windmills.Length > 2)
             windmillColor.b = (byte)windmills[2].GetCurrentSpeed();
     }
+
     public void LockAllExcept(Windmill clickedWindmill)
     {
         if (clickedWindmill == currentSelectedWindmill)

@@ -67,11 +67,11 @@ public class GameManagerScript : MonoBehaviour
         "Falke", "Geier", "Stier", "Hund", "Kater", "Hahn", "Pfau", "Widder", "Ziegenbock", "Dachs",
         "Marder", "Schakal", "Igel", "Hase", "Maulwurf", "Biber", "Otter", "Affe", "Gorilla", "Orang-Utan",
         "Schimpanse", "Elefant", "Wal", "Delphin", "Hai", "Krake", "Fisch", "Pavian", "Yak", "Kojote",
-        "Büffel", "Zebra", "Nashorn", "Elch", "Mammut", "Drache", "Greif", "Minotaurus", "Zentaur", "Werwolf",
+        "Büffel","Elch", "Mammut", "Drache", "Greif", "Minotaurus", "Zentaur", "Werwolf",
         "Vogel", "Pinguin", "Strauß", "Kranich", "Schwan", "Spatz", "Specht", "Uhu", "Kauz", "Kondor",
         "Luchs", "Wiesel", "Frettchen", "Kaninchen", "Kamel", "Esel", "Pony", "Ochse", "Rind", "Maultier",
         "Frosch", "Kröterich", "Molch", "Leguan", "Iltis", "Käfer", "Skorpion", "Marienkäfer", "Schmetterling",
-        "Käuzchen", "Rüsselkäfer"
+        "Kauz", "Rüsselkäfer"
     };
 
 
@@ -105,12 +105,6 @@ public class GameManagerScript : MonoBehaviour
     {
         randomNameCanvas.SetActive(true);
         startCanvas.SetActive(false);
-        //GameObject callerx = EventSystem.current.currentSelectedGameObject;
-        //if (callerx != null)
-        //{
-        //    callerx.SetActive(false);
-        //}
-
     }
 
     public void ChooseRandomName()

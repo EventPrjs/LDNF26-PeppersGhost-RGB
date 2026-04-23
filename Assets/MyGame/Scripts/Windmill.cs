@@ -33,9 +33,14 @@ public class Windmill : MonoBehaviour
 
         originalScale = transform.localScale;
 
+        InitPipes();
         ToggleLamp();
         SetLampColor(color);
-        
+    }
+
+    public void InitPipes()
+    {
+        pipeEmissionColor.color = new Color32((byte)0, (byte)0, (byte)0, (byte)180);
     }
 
     private void Update()
@@ -150,7 +155,6 @@ public class Windmill : MonoBehaviour
             switch (color)
             {
                 case WindmillColors.RED:
-                   
                     current.r = (byte)speedSlider.value; 
                     break;
                 case WindmillColors.GREEN:
